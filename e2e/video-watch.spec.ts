@@ -16,7 +16,10 @@ const SLUG = 'aqsam_kalam';
 const video = videos[SLUG];
 const chapters = video.chapters;
 const EMBED = `https://www.youtube-nocookie.com/embed/${video.youtubeId}`;
-const WITHOUT_VIDEO = 'alhaal';
+// The first lesson in the tree that has no video yet. Derived, not hard-coded,
+// so adding videos never silently turns this lesson into one that has a video.
+const WITHOUT_VIDEO = tree.nodes.map((node) => node.lessonId).find((slug) => !(slug in videos));
+if (!WITHOUT_VIDEO) throw new Error('every lesson in the tree has a video: no lesson left for the "without a video" tests');
 const VIDEO_HOST = /(^|\.)(youtube\.com|youtube-nocookie\.com|ytimg\.com|googlevideo\.com|doubleclick\.net)$/;
 
 // Curriculum order = lesson-tree order, filtered to lessons with a video. (Every
