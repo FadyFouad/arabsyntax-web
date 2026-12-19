@@ -2,6 +2,7 @@ import { getTranslations, getLocale } from 'next-intl/server';
 import { Container } from '@/components/ui/Container';
 import { NavLink } from './SectionNav';
 import { LanguageSwitcher } from './LanguageSwitcher';
+import { SocialLinks } from './SocialLinks';
 import { siteConfig } from '@/lib/siteConfig';
 import { featureFlags } from '@/lib/featureFlags';
 
@@ -69,6 +70,7 @@ export async function Footer() {
           <p className="text-text-muted text-sm text-center md:text-start">
             {t('copyright', { year: currentYear })}
           </p>
+          <SocialLinks label={t('social')} />
         </div>
       </Container>
     </footer>

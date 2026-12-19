@@ -1,6 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import channel from '../content/channel.json';
 import { displayTitleAr } from '../lib/videos/format';
+import { siteConfig } from '../lib/siteConfig';
 
 // Homepage channel trailer (feature 011): a <section id="videos"> right after
 // the Hero, with the trailer behind the click-to-load facade. Contract:
@@ -154,8 +155,9 @@ for (const loc of LOCALES) {
       expect(serialized).not.toContain(trailer.youtubeId);
 
       const app = nodes.find((node) => node['@type'] === 'SoftwareApplication') as { sameAs?: string[] };
-      expect(app.sameAs).toEqual([channelUrl]);
-      // The channel belongs to the product, not the developer organization.
+      expect(app.sameAs).toEqual(siteConfig.social.map((account) => account.url));
+      expect(app.sameAs).toContain(channelUrl);
+      // The channel and social accounts belong to the product, not the developer organization.
       const org = nodes.find((node) => node['@type'] === 'Organization') as { sameAs?: string[] };
       expect(org.sameAs).toBeUndefined();
     });

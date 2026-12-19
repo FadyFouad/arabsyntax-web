@@ -14,6 +14,16 @@ export const siteConfig = {
     googlePlay: "https://play.google.com/store/apps/details?id=com.etateck.arabsyntax",
     appStore: "https://apps.apple.com/us/app/%D8%A7%D9%84%D9%86%D8%AD%D9%88-%D8%A7%D9%84%D9%83%D8%A7%D9%81%D9%8A/id6448959921",
   },
+  // Official النحو الكافي social accounts — the single source for the footer,
+  // the support page and the JSON-LD `sameAs` list.
+  social: [
+    { id: "facebook", url: "https://facebook.com/alnahwalkafi", label: { ar: "فيسبوك", en: "Facebook" } },
+    { id: "instagram", url: "https://instagram.com/alnahwalkafi", label: { ar: "إنستغرام", en: "Instagram" } },
+    { id: "threads", url: "https://www.threads.com/@alnahwalkafi", label: { ar: "ثريدز", en: "Threads" } },
+    { id: "x", url: "https://x.com/alnahwalkafi", label: { ar: "إكس", en: "X" } },
+    { id: "youtube", url: "https://www.youtube.com/@alnahwalkafi", label: { ar: "يوتيوب", en: "YouTube" } },
+    { id: "tiktok", url: "https://www.tiktok.com/@alnahwalkafi", label: { ar: "تيك توك", en: "TikTok" } },
+  ],
   rating: {
     stars: 4.7,
     reviewCount: 2600,

@@ -1,6 +1,5 @@
 import { siteConfig } from '@/lib/siteConfig';
 import { serializeJsonLd } from '@/lib/jsonLd';
-import { getChannel } from '@/lib/channel/loader';
 
 export function StructuredData({ locale }: { locale: string }) {
   const isAr = locale === 'ar';
@@ -58,9 +57,10 @@ export function StructuredData({ locale }: { locale: string }) {
           siteConfig.stores.googlePlay,
           siteConfig.stores.appStore
         ],
-        // The YouTube channel belongs to the product (not to the developer
-        // organization), so it is declared on the app node.
-        "sameAs": [getChannel().channelUrl],
+        // The social accounts (YouTube channel included) belong to the
+        // النحو الكافي product, not to the developer organization (ETA TECH),
+        // so they are declared on the app node.
+        "sameAs": siteConfig.social.map((account) => account.url),
         "author": { "@id": `${siteConfig.url}/#organization` },
         "publisher": { "@id": `${siteConfig.url}/#organization` },
       },

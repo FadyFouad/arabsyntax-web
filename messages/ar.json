@@ -166,6 +166,7 @@
       "ar": "العربية",
       "en": "English"
     },
+    "social": "حساباتنا على مواقع التواصل",
     "copyright": "© {year} ETA TECH. جميع الحقوق محفوظة."
   },
   "legal": {
@@ -384,6 +385,9 @@
     "responseTime": "نحن نرد عادة خلال 48 ساعة.",
     "directEmail": {
       "label": "أو راسلنا مباشرة على:"
+    },
+    "social": {
+      "heading": "تابعنا على مواقع التواصل"
     },
     "form": {
       "labels": {
