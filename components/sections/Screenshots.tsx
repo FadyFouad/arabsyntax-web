@@ -29,7 +29,7 @@ export default async function Screenshots() {
                 src={src}
                 alt={t(`alts.${key}`)}
                 width={800}
-                height={1421}
+                height={1067}
                 className="rounded-2xl max-h-[500px] w-auto"
               />
             </div>
@@ -44,7 +44,7 @@ export default async function Screenshots() {
                 src={src}
                 alt={t(`alts.${key}`)}
                 width={800}
-                height={1421}
+                height={1067}
                 className="rounded-2xl max-h-[500px] w-auto"
               />
             </div>
