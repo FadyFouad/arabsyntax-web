@@ -7,6 +7,7 @@ import { Container } from '@/components/ui/Container';
 import SectionHeading from '@/components/ui/SectionHeading';
 import ContactForm from '@/components/forms/ContactForm';
 import FAQ from '@/components/sections/FAQ';
+import { SocialLinks } from '@/components/layout/SocialLinks';
 
 interface PageProps {
   params: Promise<{ locale: string }>;
@@ -66,6 +67,11 @@ export default async function SupportPage({ params }: PageProps) {
           <a href={`mailto:${supportEmail}`} className="text-primary underline hover:text-primary-hover transition-colors font-medium">
             {supportEmail}
           </a>
+        </div>
+
+        <div className="mt-10 flex flex-col items-center gap-4">
+          <h2 className="font-bold text-text text-lg">{t('social.heading')}</h2>
+          <SocialLinks label={t('social.heading')} />
         </div>
       </Container>
       
