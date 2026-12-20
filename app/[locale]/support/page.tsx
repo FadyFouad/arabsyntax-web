@@ -1,7 +1,6 @@
 import { setRequestLocale } from 'next-intl/server';
 import { getTranslations } from 'next-intl/server';
 import { Metadata } from 'next';
-import { connection } from 'next/server';
 import { siteConfig } from '@/lib/siteConfig';
 import { Container } from '@/components/ui/Container';
 import SectionHeading from '@/components/ui/SectionHeading';
@@ -44,7 +43,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function SupportPage({ params }: PageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
-  await connection();
   const t = await getTranslations('support');
   const supportEmail = siteConfig.supportEmail;
 
