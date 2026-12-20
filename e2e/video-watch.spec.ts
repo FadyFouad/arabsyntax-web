@@ -1,6 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import videos from '../content/videos.json';
 import tree from '../content/lessons/tree.json';
+import manifest from '../content/lessons/manifest.json';
 import { displayTitleAr } from '../lib/videos/format';
 
 // Video watch pages (feature 010): /videos and /videos/<slug>. Unlike the
@@ -16,10 +17,12 @@ const SLUG = 'aqsam_kalam';
 const video = videos[SLUG];
 const chapters = video.chapters;
 const EMBED = `https://www.youtube-nocookie.com/embed/${video.youtubeId}`;
-// The first lesson in the tree that has no video yet. Derived, not hard-coded,
-// so adding videos never silently turns this lesson into one that has a video.
-const WITHOUT_VIDEO = tree.nodes.map((node) => node.lessonId).find((slug) => !(slug in videos));
-if (!WITHOUT_VIDEO) throw new Error('every lesson in the tree has a video: no lesson left for the "without a video" tests');
+// The first lesson page that has no video yet. Derived, not hard-coded, so
+// adding videos never silently turns this lesson into one that has a video.
+// Taken from the manifest (every lesson page), not only the tree: every tree
+// lesson now has a video, but the manifest still has pages without one.
+const WITHOUT_VIDEO = Object.keys(manifest.en).find((slug) => !(slug in videos));
+if (!WITHOUT_VIDEO) throw new Error('every lesson page has a video: no lesson left for the "without a video" tests');
 const VIDEO_HOST = /(^|\.)(youtube\.com|youtube-nocookie\.com|ytimg\.com|googlevideo\.com|doubleclick\.net)$/;
 
 // Curriculum order = lesson-tree order, filtered to lessons with a video. (Every

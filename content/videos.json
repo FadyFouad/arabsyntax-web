@@ -1622,6 +1622,45 @@
     "uploadDate": "2026-12-02T18:00:00+02:00",
     "durationSeconds": 212
   },
+  "alzarf": {
+    "youtubeId": "0GWxAOmZ-dw",
+    "title": {
+      "ar": "الظرف (المفعول فيه): تعريفه وشرط معنى «في» وعامله وإعرابه | النحو الكافي",
+      "en": "The Adverbial of Time and Place (al-Mafʿūl Fīhi): Definition, the \"fī\" Test, Its Governor and Parsing"
+    },
+    "description": {
+      "ar": "«سافرتُ يومَ الخميسِ» و«تذكّرتُ يومَ الحجِّ»: كلمة «يومَ» منصوبة في الجملتين، فهل هي ظرف في الاثنتين؟ في هذا الدرس نتعرّف على المفعول فيه (ظرف الزمان وظرف المكان)، وشرطه الحاسم: أن يتضمّن معنى «في»، ثم عامل الظرف مذكورًا ومحذوفًا جوازًا ووجوبًا، وإعراب «وجدتُ عليًّا أمامَ الملعبِ»، وشاهدًا من القرآن، وتمرينًا في آخر الدرس.\n\n📖 اقرأ الدرس مكتوبًا:\nhttps://alnahwalkafi.com/lessons/alzarf\n📝 اختبر نفسك في الدرس:\nhttps://alnahwalkafi.com/quiz?lesson=alzarf\n\nالفصول:\n0:00 مقدمة\n0:20 ما المفعولُ فيه؟\n1:38 متضمِّنًا معنى «في»\n2:54 عاملُ الظرف\n4:00 إعرابُه\n\n⬅️ الدرس السابق: المفعول معه\nhttps://youtu.be/BiIQj9-abtk\n➡️ الدرس القادم: الحال\nhttps://youtu.be/HwXvEJGrLwA\n\n📱 تطبيق النحو الكافي مجانًا:\nأندرويد: https://play.google.com/store/apps/details?id=com.etateck.arabsyntax\nآيفون: https://apps.apple.com/app/id6448959921\n\nصُنع هذا الفيديو بمساعدة الذكاء الاصطناعي.\n\n#النحو #الظرف #النحو_الكافي",
+      "en": "\"Sāfartu yawma l-khamīs\" and \"tadhakkartu yawma l-ḥajj\": yawma is accusative in both, but is it an adverbial in both? This lesson explains al-mafʿūl fīhi (the adverbial of time and place): an accusative noun naming when or where the action happened, implying the meaning of \"fī\" (in). The same word yawm is shown as subject, object and adverbial, and the \"fī\" test decides between them. It then covers the governor of the adverbial: stated (a verb, active participle, passive participle or intensive form), optionally omitted when the context shows it, and necessarily omitted when the adverbial is a predicate, an adjective, a circumstantial phrase or a relative clause. It ends with parsing \"wajadtu ʿaliyyan amāma l-malʿab\", a Qurʾanic example (Yūsuf 76) and an exercise."
+    },
+    "summary": {
+      "ar": "«يومَ» منصوبة في «سافرتُ يومَ الخميسِ» وفي «تذكّرتُ يومَ الحجِّ»، فهل هي ظرف في الاثنتين؟ تعرّفْ على المفعول فيه، وشرط معنى «في»، وعامل الظرف المذكور والمحذوف، وإعرابه.",
+      "en": "Yawma is accusative in both \"sāfartu yawma l-khamīs\" and \"tadhakkartu yawma l-ḥajj\", but is it an adverbial in both? Learn al-mafʿūl fīhi, the \"fī\" test, its stated and omitted governor, and how to parse it."
+    },
+    "chapters": [
+      {
+        "startSeconds": 0,
+        "title": "مقدمة"
+      },
+      {
+        "startSeconds": 20,
+        "title": "ما المفعولُ فيه؟"
+      },
+      {
+        "startSeconds": 98,
+        "title": "متضمِّنًا معنى «في»"
+      },
+      {
+        "startSeconds": 174,
+        "title": "عاملُ الظرف"
+      },
+      {
+        "startSeconds": 240,
+        "title": "إعرابُه"
+      }
+    ],
+    "uploadDate": "2026-12-20T18:00:00+02:00",
+    "durationSeconds": 329
+  },
   "alhaal": {
     "youtubeId": "HwXvEJGrLwA",
     "title": {
