@@ -1,6 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import videos from '../content/videos.json';
-import tree from '../content/lessons/tree.json';
+import manifest from '../content/lessons/manifest.json';
 import { displayTitleAr } from '../lib/videos/format';
 
 // Lesson video (feature 009): a click-to-load YouTube facade on lesson pages
@@ -12,10 +12,12 @@ import { displayTitleAr } from '../lib/videos/format';
 // Runs under the default Arabic locale (playwright.config `locale: 'ar'`).
 
 const WITH_VIDEO = 'aqsam_kalam';
-// The first lesson in the tree that has no video yet. Derived, not hard-coded,
-// so adding videos never silently turns this lesson into one that has a video.
-const WITHOUT_VIDEO = tree.nodes.map((node) => node.lessonId).find((slug) => !(slug in videos));
-if (!WITHOUT_VIDEO) throw new Error('every lesson in the tree has a video: no lesson left for the "without a video" tests');
+// The first lesson page that has no video yet. Derived, not hard-coded, so
+// adding videos never silently turns this lesson into one that has a video.
+// Taken from the manifest (every lesson page), not only the tree: every tree
+// lesson now has a video, but the manifest still has pages without one.
+const WITHOUT_VIDEO = Object.keys(manifest.en).find((slug) => !(slug in videos));
+if (!WITHOUT_VIDEO) throw new Error('every lesson page has a video: no lesson left for the "without a video" tests');
 const video = videos[WITH_VIDEO];
 
 // Arabic titles are shown without the YouTube channel suffix (" | النحو الكافي").
