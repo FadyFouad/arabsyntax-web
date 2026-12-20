@@ -12,4 +12,8 @@ import staticAssetsIncrementalCache from '@opennextjs/cloudflare/overrides/incre
 // https://opennext.js.org/cloudflare/caching
 export default defineCloudflareConfig({
   incrementalCache: staticAssetsIncrementalCache,
+  // Answer prerendered routes from the middleware bundle, so a cold isolate does
+  // not import the ~7 MB Next server just to return a cached page. Safe here
+  // because the site uses neither PPR nor revalidation.
+  enableCacheInterception: true,
 });
