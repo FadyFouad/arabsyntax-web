@@ -19,6 +19,9 @@ export const siteConfig = {
     // Play Install Referrer value: shows as UTM source "alnahwalkafi" in
     // Play Console → Statistics → Store listing acquisitions → UTM source.
     playReferrer: "utm_source=alnahwalkafi&utm_medium=website&utm_campaign=site",
+    // App Store Connect campaign link (Analytics → Acquisition → Campaigns,
+    // campaign "alnahwalkafi"): pt = provider token, ct = campaign token.
+    appStoreCampaign: "https://apps.apple.com/app/apple-store/id6448959921?pt=126369568&ct=alnahwalkafi&mt=8",
   },
   // Official النحو الكافي social accounts — the single source for the footer,
   // the support page and the JSON-LD `sameAs` list.

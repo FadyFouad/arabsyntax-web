@@ -50,7 +50,7 @@ describe('/go/:platform — successful writes are recorded', () => {
 
     // Redirect is correct...
     expect(res.status).toBe(302);
-    expect(res.headers.get('location')).toBe(siteConfig.stores.appStore);
+    expect(res.headers.get('location')).toBe(siteConfig.storeTracking.appStoreCampaign);
     expect(res.headers.get('cache-control')).toBe('no-store');
 
     // ...and exactly one data point was written, BEFORE the response resolved.
@@ -90,7 +90,7 @@ describe('/go/:platform — analytics is best-effort, never blocks the redirect'
     const res = await call('ios', '?l=en');
 
     expect(res.status).toBe(302);
-    expect(res.headers.get('location')).toBe(siteConfig.stores.appStore);
+    expect(res.headers.get('location')).toBe(siteConfig.storeTracking.appStoreCampaign);
     expect(writeDataPoint).toHaveBeenCalledTimes(1); // attempted, then swallowed
   });
 
@@ -110,7 +110,7 @@ describe('/go/:platform — analytics is best-effort, never blocks the redirect'
     const res = await call('ios');
 
     expect(res.status).toBe(302);
-    expect(res.headers.get('location')).toBe(siteConfig.stores.appStore);
+    expect(res.headers.get('location')).toBe(siteConfig.storeTracking.appStoreCampaign);
   });
 });
 
@@ -124,6 +124,16 @@ describe('/go/:platform — store link tagging', () => {
     expect(referrer.get('utm_source')).toBe('alnahwalkafi');
     expect(referrer.get('utm_medium')).toBe('website');
     expect(referrer.get('utm_campaign')).toBe('site');
+  });
+
+  it('sends iOS to the App Store Connect campaign link', async () => {
+    const res = await call('ios');
+    const location = new URL(res.headers.get('location')!);
+
+    expect(location.hostname).toBe('apps.apple.com');
+    expect(location.pathname).toContain('id6448959921');
+    expect(location.searchParams.get('pt')).toBe('126369568');
+    expect(location.searchParams.get('ct')).toBe('alnahwalkafi');
   });
 });
 
