@@ -23,6 +23,9 @@ vi.mock('@opennextjs/cloudflare', () => ({
 
 const { GET } = await import('@/app/go/[platform]/route');
 
+// Android redirects carry the UTM tag in Play's `referrer` parameter.
+const taggedPlayUrl = `${siteConfig.stores.googlePlay}&referrer=${encodeURIComponent(siteConfig.storeTracking.playReferrer)}`;
+
 // Default: a healthy context with the APP_DOWNLOADS binding and a country.
 function healthyContext() {
   return Promise.resolve({
@@ -47,7 +50,7 @@ describe('/go/:platform — successful writes are recorded', () => {
 
     // Redirect is correct...
     expect(res.status).toBe(302);
-    expect(res.headers.get('location')).toBe(siteConfig.stores.appStore);
+    expect(res.headers.get('location')).toBe(siteConfig.storeTracking.appStoreCampaign);
     expect(res.headers.get('cache-control')).toBe('no-store');
 
     // ...and exactly one data point was written, BEFORE the response resolved.
@@ -63,7 +66,7 @@ describe('/go/:platform — successful writes are recorded', () => {
     const res = await call('android'); // no query string
 
     expect(res.status).toBe(302);
-    expect(res.headers.get('location')).toBe(siteConfig.stores.googlePlay);
+    expect(res.headers.get('location')).toBe(taggedPlayUrl);
     expect(writeDataPoint).toHaveBeenCalledWith({
       indexes: ['android'],
       blobs: ['android', 'ar', 'EG', 'unknown'],
@@ -87,7 +90,7 @@ describe('/go/:platform — analytics is best-effort, never blocks the redirect'
     const res = await call('ios', '?l=en');
 
     expect(res.status).toBe(302);
-    expect(res.headers.get('location')).toBe(siteConfig.stores.appStore);
+    expect(res.headers.get('location')).toBe(siteConfig.storeTracking.appStoreCampaign);
     expect(writeDataPoint).toHaveBeenCalledTimes(1); // attempted, then swallowed
   });
 
@@ -97,7 +100,7 @@ describe('/go/:platform — analytics is best-effort, never blocks the redirect'
     const res = await call('android', '?l=ar');
 
     expect(res.status).toBe(302);
-    expect(res.headers.get('location')).toBe(siteConfig.stores.googlePlay);
+    expect(res.headers.get('location')).toBe(taggedPlayUrl);
     expect(writeDataPoint).not.toHaveBeenCalled();
   });
 
@@ -107,7 +110,30 @@ describe('/go/:platform — analytics is best-effort, never blocks the redirect'
     const res = await call('ios');
 
     expect(res.status).toBe(302);
-    expect(res.headers.get('location')).toBe(siteConfig.stores.appStore);
+    expect(res.headers.get('location')).toBe(siteConfig.storeTracking.appStoreCampaign);
+  });
+});
+
+describe('/go/:platform — store link tagging', () => {
+  it('tags the Play link with the website UTM source in the referrer', async () => {
+    const res = await call('android');
+    const location = new URL(res.headers.get('location')!);
+
+    expect(location.searchParams.get('id')).toBe('com.etateck.arabsyntax');
+    const referrer = new URLSearchParams(location.searchParams.get('referrer')!);
+    expect(referrer.get('utm_source')).toBe('alnahwalkafi');
+    expect(referrer.get('utm_medium')).toBe('website');
+    expect(referrer.get('utm_campaign')).toBe('site');
+  });
+
+  it('sends iOS to the App Store Connect campaign link', async () => {
+    const res = await call('ios');
+    const location = new URL(res.headers.get('location')!);
+
+    expect(location.hostname).toBe('apps.apple.com');
+    expect(location.pathname).toContain('id6448959921');
+    expect(location.searchParams.get('pt')).toBe('126369568');
+    expect(location.searchParams.get('ct')).toBe('alnahwalkafi');
   });
 });
 

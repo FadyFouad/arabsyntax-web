@@ -26,9 +26,19 @@ type AnalyticsEngineDataset = {
   }): void;
 };
 
+// Google Play attributes an install to a UTM source/campaign only when the
+// store link carries them inside its `referrer` parameter (the Install Referrer
+// format). Without it, website installs are lumped into "Ads and referrals →
+// No UTM source specified" in Play Console and can't be told apart from other
+// outside links. Only the redirect gets the tag: siteConfig.stores stays the
+// plain listing URL for structured data and the README.
+// The App Store side uses the campaign link generated in App Store Connect,
+// so installs show under Sources → Campaigns as "alnahwalkafi".
+const PLAY_REFERRER = siteConfig.storeTracking.playReferrer;
+
 const STORE_URL: Record<string, string> = {
-  ios: siteConfig.stores.appStore,
-  android: siteConfig.stores.googlePlay,
+  ios: siteConfig.storeTracking.appStoreCampaign,
+  android: `${siteConfig.stores.googlePlay}&referrer=${encodeURIComponent(PLAY_REFERRER)}`,
 };
 
 export async function GET(
